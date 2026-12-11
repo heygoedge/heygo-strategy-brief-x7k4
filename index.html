@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HeyGo 战略简报 · 2026.12 — 2027.06</title>
+<style>
+  :root{
+    --ink:#1b1b1a; --ink2:#51504c; --mut:#8a877f; --hair:#e6e2d9; --hair2:#f0ede5;
+    --bg:#faf9f6; --card:#ffffff; --acc:#ff9501; --accd:#b36400; --accbg:#fff6ea;
+    --good:#2e7d4f; --warn:#b3261e; --code:#6d6a62;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:64px;}
+  body{background:var(--bg); color:var(--ink); font-family:-apple-system,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 28px;}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:50; background:rgba(250,249,246,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--hair);}
+  nav .wrap{display:flex; gap:2px; overflow-x:auto; padding:0 20px;}
+  nav a{flex:none; padding:12px 12px; font-size:12.5px; color:var(--ink2); text-decoration:none; letter-spacing:.02em; border-bottom:2px solid transparent;}
+  nav a b{color:var(--accd); font-weight:700; margin-right:4px; font-family:ui-monospace,Menlo,monospace; font-size:11px;}
+  nav a:hover{color:var(--ink); border-bottom-color:var(--hair);}
+
+  /* hero */
+  header{padding:72px 0 48px; border-bottom:1px solid var(--hair);}
+  .kicker{font-size:12px; letter-spacing:.22em; color:var(--accd); font-weight:700; text-transform:uppercase; margin-bottom:18px;}
+  h1{font-size:40px; line-height:1.25; font-weight:800; letter-spacing:.01em; max-width:21em;}
+  h1 .thin{font-weight:300; color:var(--ink2);}
+  .lede{margin-top:22px; font-size:17px; color:var(--ink2); max-width:44em;}
+  .meta{margin-top:28px; display:flex; flex-wrap:wrap; gap:28px; font-size:12.5px; color:var(--mut);}
+  .meta b{display:block; color:var(--ink); font-size:13px; font-weight:600;}
+
+  /* sections */
+  section{padding:56px 0 8px; border-bottom:1px solid var(--hair);}
+  .secno{font-family:ui-monospace,Menlo,monospace; font-size:12px; color:var(--accd); font-weight:700; letter-spacing:.14em; margin-bottom:8px;}
+  h2{font-size:26px; font-weight:800; line-height:1.3; margin-bottom:6px;}
+  .sub{color:var(--ink2); font-size:15px; max-width:46em; margin-bottom:28px;}
+  h3{font-size:16.5px; font-weight:700; margin:34px 0 10px;}
+  p{margin:10px 0; max-width:46em;}
+  section>div.wrap>p, .full{max-width:none;}
+  em{font-style:normal; background:linear-gradient(transparent 66%, #ffe2b8 66%); padding:0 1px;}
+  .src{font-size:12px; color:var(--mut);}
+  ul.tight{margin:8px 0 8px 1.3em;} ul.tight li{margin:5px 0; max-width:44em;}
+  ol.tight{margin:8px 0 8px 1.5em;} ol.tight li{margin:7px 0; max-width:44em;}
+
+  /* plain-language box */
+  .plain{background:var(--accbg); border-left:3px solid var(--acc); border-radius:0 10px 10px 0; padding:16px 20px; margin:26px 0; max-width:52em;}
+  .plain .tag{font-size:11.5px; font-weight:800; letter-spacing:.18em; color:var(--accd); margin-bottom:6px;}
+  .plain p{margin:4px 0; font-size:15px; max-width:none;}
+
+  /* tables */
+  table{width:100%; border-collapse:collapse; margin:16px 0 28px; font-size:13.5px; background:var(--card); border:1px solid var(--hair); border-radius:12px; overflow:hidden;}
+  th{background:var(--hair2); text-align:left; font-size:11.5px; letter-spacing:.08em; color:var(--ink2); font-weight:700; padding:10px 14px; border-bottom:1px solid var(--hair); white-space:nowrap;}
+  td{padding:11px 14px; border-bottom:1px solid var(--hair2); vertical-align:top; line-height:1.6;}
+  tr:last-child td{border-bottom:none;}
+  td b{font-weight:700;}
+  .num{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--code); white-space:nowrap;}
+  .pill{display:inline-block; font-size:11px; font-weight:700; border-radius:20px; padding:1px 9px; white-space:nowrap;}
+  .pm{background:#eef4ee; color:var(--good);} .pg{background:var(--accbg); color:var(--accd);} .pw{background:#fbeeed; color:var(--warn);} .pn{background:var(--hair2); color:var(--ink2);}
+
+  /* cards grid */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:18px 0 30px;}
+  .card{background:var(--card); border:1px solid var(--hair); border-radius:12px; padding:18px 20px;}
+  .card h4{font-size:14.5px; font-weight:800; margin-bottom:8px;}
+  .card h4 span{color:var(--accd); font-family:ui-monospace,Menlo,monospace; font-size:11.5px; margin-right:7px;}
+  .card p{font-size:13.5px; color:var(--ink2); margin:6px 0; max-width:none;}
+  .card .dl{font-size:12px; color:var(--mut); margin-top:10px; border-top:1px dashed var(--hair); padding-top:8px;}
+  .card .dl b{color:var(--ink);}
+
+  /* stat band */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:22px 0 10px;}
+  .stat{background:var(--card); border:1px solid var(--hair); border-radius:12px; padding:18px 20px;}
+  .stat .v{font-size:24px; font-weight:800; letter-spacing:.01em;}
+  .stat .v small{font-size:13px; font-weight:600; color:var(--ink2);}
+  .stat .k{font-size:12.5px; color:var(--mut); margin-top:4px; line-height:1.5;}
+
+  /* five-layer diagram */
+  .layers{margin:22px 0 30px; max-width:760px;}
+  .layer{display:grid; grid-template-columns:118px 1fr 1fr; gap:0; border:1px solid var(--hair); border-bottom:none; background:var(--card);}
+  .layer:first-child{border-radius:12px 12px 0 0;}
+  .layer:last-child{border-bottom:1px solid var(--hair); border-radius:0 0 12px 12px;}
+  .layer>div{padding:12px 16px; font-size:13px;}
+  .layer .l{background:var(--hair2); font-weight:800; font-size:13.5px; border-right:1px solid var(--hair); display:flex; align-items:center;}
+  .layer .m{border-right:1px dashed var(--hair); color:var(--ink2);}
+  .layer .m b, .layer .r b{display:block; font-size:11px; letter-spacing:.1em; color:var(--mut); font-weight:700; margin-bottom:3px;}
+  .layer .r{color:var(--ink);}
+  .lhead{display:grid; grid-template-columns:118px 1fr 1fr; font-size:11px; letter-spacing:.1em; color:var(--mut); font-weight:700; padding:0 0 6px;}
+  .lhead>div{padding:0 16px;}
+
+  /* timeline */
+  .tl{margin:24px 0 34px;}
+  .tl .months{display:grid; grid-template-columns:repeat(7,1fr); font-size:11.5px; color:var(--mut); font-weight:700; letter-spacing:.06em; margin-bottom:6px;}
+  .tl .months div{padding-left:4px; border-left:1px solid var(--hair);}
+  .tl .row{display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:8px; position:relative; height:34px;}
+  .tl .bar{border-radius:8px; font-size:12px; font-weight:700; display:flex; align-items:center; padding:0 12px; white-space:nowrap; overflow:hidden; color:#fff;}
+  .b1{background:#d87f0a;} .b2{background:#8a6d3b;} .b3{background:#5c7a68;}
+  .tl .note{font-size:12px; color:var(--mut);}
+
+  /* checklist */
+  .ban{display:flex; gap:10px; align-items:flex-start; background:var(--card); border:1px solid var(--hair); border-radius:10px; padding:12px 16px; margin:8px 0; max-width:52em;}
+  .ban .x{color:var(--warn); font-weight:800; flex:none;}
+  .ban p{margin:0; font-size:13.5px; max-width:none;}
+  .ban p b{display:inline;}
+
+  footer{padding:48px 0 80px; color:var(--mut); font-size:12.5px;}
+  footer p{max-width:none;}
+
+  @media (max-width:720px){
+    h1{font-size:30px;} .layer,.lhead{grid-template-columns:92px 1fr;} .layer .m{display:none;} .lhead .mh{display:none;}
+  }
+  @media print{
+    nav{display:none;} body{background:#fff;} section{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#s0"><b>00</b>摘要</a>
+  <a href="#s1"><b>01</b>外部镜鉴</a>
+  <a href="#s2"><b>02</b>战略框架</a>
+  <a href="#s3"><b>03</b>核心假设</a>
+  <a href="#s4"><b>04</b>现状审计</a>
+  <a href="#s5"><b>05</b>半年作战表</a>
+  <a href="#s6"><b>06</b>条线指令</a>
+  <a href="#s7"><b>07</b>第二运动</a>
+  <a href="#s8"><b>08</b>不做与风险</a>
+  <a href="#s9"><b>09</b>六月答卷</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="kicker">HeyGo Strategy Brief · 呈报件</div>
+  <h1>统一江东，修长江天险<br><span class="thin">—— 从垂直滑雪教练，到个人运动智能入口</span></h1>
+  <p class="lede">本简报把三件事合成一个作战框架：对 LibTV（演语科技）打法的战略拆解、对进行中 Agent 专项的对照审计、以及「运动智能入口」终局下未来 3—6 个月的全公司运营重点。结论先行，证据与推演在后。</p>
+  <div class="meta">
+    <div><b>报告期</b>2026.12 — 2027.06</div>
+    <div><b>视角</b>战略官 → 总裁</div>
+    <div><b>性质</b>讨论稿 · 分工与数值确认后生效</div>
+    <div><b>更新</b>2026-12-11</div>
+  </div>
+</div></header>
+
+<!-- ============ 00 ============ -->
+<section id="s0"><div class="wrap">
+  <div class="secno">SECTION 00</div>
+  <h2>执行摘要</h2>
+  <p class="sub">半年只回答三个问题，其余一切服从于此。</p>
+
+  <p><b>战略一句话：</b>终局是「个人运动智能入口」——一套可换运动的机器（采集 → 标注 → 分析 → 教学 → Agent）；现阶段打法是在雪上把<em>「终身技术档案」</em>修成护城河。泛化线这半年<em>只产出证据与选型，不产出产品</em>。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">第二雪季续费率</div><div class="k">北极星指标。本季可量的代理：季末 30 天留存、有效使用雪日、年付用户实际使用率（爆雷监测器）</div></div>
+    <div class="stat"><div class="v">10 + 5<small> 件</small></div><div class="k">主战场 5 件（数据地基 / 数据完整性 / 教练试点 / 商业化 / 季末续费）+ 泛化线 5 件（全部是纸和证据）</div></div>
+    <div class="stat"><div class="v">≤ 15%</div><div class="k">泛化线资源封顶。触发三条件全满足前，不写一行第二运动的产品代码</div></div>
+    <div class="stat"><div class="v">6 月底</div><div class="k">交《首雪季复盘》：①档案→续费因果是否成立 ②教研流水线复制成本 ③教练渠道是否重仓</div></div>
+  </div>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>这半年干一件事：<b>用一个完整雪季证明「用户攒的档案越厚，越不会走」</b>。同时把「要不要做第二项运动、做哪项、花多少钱」的判断材料备齐。雪季是唯一能拿到真实数据的窗口——6 月以后的所有决策，都靠这半年攒的证据，否则明年还是拍脑袋。</p>
+  </div>
+</div></section>
+
+<!-- ============ 01 ============ -->
+<section id="s1"><div class="wrap">
+  <div class="secno">SECTION 01</div>
+  <h2>外部镜鉴：LibTV 为什么「先专业后大众」能赢</h2>
+  <p class="sub">信源：《晚点》对演语科技（Liblib / Lovart / LibTV，ARR 自述超 3 亿美元）创始人的一手访谈（2026-07）；第三方评论对「即梦为何打不过 LibTV」的归因（2026-12，其中成本数字为外界估算）。先修正两个流行误读，再提取五条可迁移原则。</p>
+
+  <h3>两个流行误读，先纠正</h3>
+  <ul class="tight">
+    <li><b>LibTV 不是「原创了专业路线」</b>，而是快速跟进了别人验证过的 PMF，然后在执行速度上碾压——创始人原话承认「不是第一个拿到 PMF」，决策触发点是「预测对方收入已超过主业」。学它要学的是<em>对已验证信号的扑杀速度</em>，不是等灵感。</li>
+    <li><b>「3.9 折」不是烧钱补贴，是精算过的健身房模型</b>——按消耗率与续费率假设反推定价，「用户买 100 万积分实际只用 20 万」。真正的现金补贴只做过两个月。</li>
+  </ul>
+
+  <h3>为什么「先专业」在 AI 视频成立：一条成本推理链</h3>
+  <p>抖音式全民 UGC 飞轮的前提是<em>创作边际成本 ≈ 0</em>；AI 视频每次生成烧真钱（外界估算 720P 约 1.5 元/秒，一分钟成片近百元），素人无法持续创作，素材池起不来，飞轮断在第一环。同样的复杂度，「对素人是摆弄不明白的门槛，对制片团队是生产力」。即梦换帅、从内容社区改回专业生产工具，等于大厂亲自为这条路线的失败背书。</p>
+  <p><b>一句话概括：当单次使用有真实边际成本时，赢家不是用户最多的，而是抓住最高价值生产的。</b>滑雪与此完全同构——雪票、交通、装备、假期，单次参与成本极高。</p>
+
+  <table class="full">
+    <tr><th style="width:26%">原则</th><th style="width:37%">LibTV 证据</th><th>对 HeyGo 的含义</th></tr>
+    <tr><td><b>P1 按生产价值密度选人群</b>，不按用户数量</td><td>「不是用户多谁就赢，是谁掌握最高价值的生产」（创始人剪映时期结论）；即梦全民路线失败</td><td>认真进阶者、教练、俱乐部是我们的「制片团队」；一年滑两天的人撑不起订阅，正如素人撑不起 token 费。高定价本身就是人群选择</td></tr>
+    <tr><td><b>P2 护城河 = 搬不走的沉淀</b>，不是低价或界面</td><td>LibTV 价格优势已退潮但用户走不了：角色资产包、工程文件、可售卖的 Skill——「换平台相当于主角整容」</td><td>我们的对应物：多雪季滑行档案、个人基线、教练记忆、训练计划。<em>且我们的沉淀是用户身体本身的数据，连用户自己都无法在别处重建</em></td></tr>
+    <tr><td><b>P3 工具是周活产品</b>，年付 + 消耗率模型成立</td><td>「剪映、Adobe 稳定用户 LT30 ≈ 5 天」；警惕的是「年付带来的不使用」而非年付本身</td><td>滑雪季节性更强，别为 DAU 焦虑；看雪季留存与跨季续费。我们的边际成本结构比 LibTV 更安全（重度用户烧不穿账）</td></tr>
+    <tr><td><b>P4 先 build attention 再 build ability</b>，关键 timing 饱和攻击</td><td>上线一个月集中投入百万美金级宣发，之后 90% 自然增长；前提是「有差异化的内容」</td><td>雪季开板（每年 11—12 月）就是我们的 timing 窗口；弹药是真实数据内容（高光、进阶曲线），不是品牌片</td></tr>
+    <tr><td><b>P5 补贴只补高价值供给侧</b></td><td>Liblib 补贴战只给设计类作者钱，放弃泛娱乐作者，用更少的钱打赢了更有钱的对手</td><td>钱给教练与俱乐部（工具、配额、分成），不给 C 端打折。教练是「从用户变成供给」的那个角色</td></tr>
+  </table>
+
+  <h3>三条明确不能照搬</h3>
+  <ul class="tight">
+    <li><b>快速跟进爆发 PMF</b> —— 前提是指数增长的市场和极端组织速度；滑雪科技是慢变量市场，硬学只会动作变形。</li>
+    <li><b>价格战</b> —— LibTV 敢打是因为上游模型成本逐季腰斩；我们的 BOM 和自研算法没有这条降价曲线。</li>
+    <li><b>「应用层毛利短期 ≤30%」</b> —— 那是纯软件、上游持续降价的逻辑；硬件 + 算法自研不适用，我们没有一个替我们降价的上游。</li>
+  </ul>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>LibTV 教给我们的不是「做专业用户」这个结论（我们已经在做），而是三个动作：① 把钱和功能都砸向「生产价值最高的那群人」；② 把「用户搬不走的东西」当成唯一护城河来经营；③ 在雪季开板那几周集中火力，平时省着花。以及一个警告：<b>人家统一了江东才去想中原，我们江东还没统一。</b></p>
+  </div>
+</div></section>
+
+<!-- ============ 02 ============ -->
+<section id="s2"><div class="wrap">
+  <div class="secno">SECTION 02</div>
+  <h2>战略框架：双层战略与五层机器</h2>
+  <p class="sub">终局与打法不矛盾，但必须分层表述，否则团队会拿终局当排期。</p>
+
+  <h3>双层战略</h3>
+  <ul class="tight">
+    <li><b>终局（对内、对资本）：</b>个人运动智能入口。一套「采集 → 标注 → 分析 → 教学 → Agent」的可复制机器，运动是参数，不是前提。</li>
+    <li><b>打法（对用户、对市场）：</b>雪上统一江东。在巨头无暇顾及的垂直雪道里，把「终身技术档案」修成长江天险。Evoken 的先例：三年三个产品，但自始至终只有一种能力（生成模型上的对齐层），每次扩张都有明确触发器，从不提前铺摊子。</li>
+  </ul>
+  <p><b>品牌架构随之确定：</b>对消费者保持垂直（「最懂滑雪的 AI 教练」），入口/平台叙事只对投资人与招聘讲。垂直品牌是专业用户信任的来源；反过来，雪上的垂直深度恰恰是平台故事最硬的证据。</p>
+
+  <h3>五层机器：每一层的「泛化要求」与「雪上实例」</h3>
+  <div class="lhead"><div></div><div class="mh">泛化要求（运动是参数）</div><div>雪上实例（本雪季交付）</div></div>
+  <div class="layers">
+    <div class="layer"><div class="l">采集</div><div class="m"><b>要求</b>佩戴/标定/采样方案按运动族抽象；先评估后立项，半年内不开新形态模具</div><div class="r"><b>实例</b>数据完整性战役：丢趟率、补传成功率、续航——档案不缺页</div></div>
+    <div class="layer"><div class="l">标注</div><div class="m"><b>要求</b>「官方手册 → 现象文档 → 特征映射 → 教法表」流水线写成 SOP，带真实人周成本</div><div class="r"><b>实例</b>现象文档固定句式体系、教法表首批审核——教研资产结构化</div></div>
+    <div class="layer"><div class="l">分析</div><div class="m"><b>要求</b>L0 信号 / L1 数值特征与运动解耦；运动知识只允许存在于 L2 现象判定以上</div><div class="r"><b>实例</b>特征工程固化（进行中）+ 复用率审计：明天做第二运动，多少直接能用</div></div>
+    <div class="layer"><div class="l">教学</div><div class="m"><b>要求</b>教法表 schema（目标 × 练法 × 适用条件 × 审核版本）不含运动专属假设</div><div class="r"><b>实例</b>12—1 月专项：教法表、换教法、练过有回应——师生闭环上线</div></div>
+    <div class="layer"><div class="l">Agent</div><div class="m"><b>要求</b>基线卡、账本、心跳契约按（运动, 分项）设主键，架构评审加检查项</div><div class="r"><b>实例</b>用户基线卡、发言账本、心跳机制——档案的存取与消费层</div></div>
+  </div>
+
+  <h3>北极星与指标树</h3>
+  <p><b>第二雪季续费率</b>是唯一北极星（2027 年底才可量）。本季代理链：<span class="num">档案厚度（雪季滑行天数 × 沉淀资产量）→ 有效使用雪日 → 季末 30 天留存 → 跨季续费</span>。辅助警戒指标：<b>年付用户 30 天未使用占比</b>——陈冕的原话是「警惕年付订单带来的不使用」，这是我们的爆雷监测器。</p>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>对外，我们是一家滑雪公司；对内，我们在造一台能换运动的机器。<b>这半年里「造机器」只体现为纪律和文档，不体现为产品</b>——算法分层别焊死滑雪、数据表别把「滑法」写成宇宙中心、教研方法写成说明书。这些现在做是顺手，两年后补是重写。</p>
+  </div>
+</div></section>
+
+<!-- ============ 03 ============ -->
+<section id="s3"><div class="wrap">
+  <div class="secno">SECTION 03</div>
+  <h2>核心假设：战略成立依赖什么，怎么证伪</h2>
+  <p class="sub">战略不是信仰。五个假设全部设计了验证动作与时点，任何一个被证伪都触发战略修订。</p>
+
+  <table class="full">
+    <tr><th style="width:4%">#</th><th style="width:25%">假设</th><th style="width:28%">为什么是命门</th><th style="width:28%">验证方式</th><th>结论时点</th></tr>
+    <tr><td class="num">H1</td><td><b>档案厚度 → 续费</b> 的因果链存在</td><td>整个护城河战略的地基；LibTV 的「沉淀 → 粘性」在我们品类是否重演，没人验证过</td><td>季末 30 天留存 × 雪季滑行天数分档交叉表；看过进阶曲线/被记忆触达用户 vs 对照组</td><td class="num">2027-05</td></tr>
+    <tr><td class="num">H2</td><td><b>教研流水线可复制</b>（手册→现象→特征→教法）</td><td>「入口」战略的前提。若新运动的教研成本不可接受，泛化故事不成立——这是最该先证伪的一环</td><td>《运动教研 SOP》+ 单板实际人周成本 + 第二运动估算</td><td class="num">2027-04</td></tr>
+    <tr><td class="num">H3</td><td><b>教练是可复制的渠道</b></td><td>决定明年 GTM 模型；也是每个新运动冷启动的模板假设</td><td>签约教练试点 4—8 周：改动率、学员周打开、带来的激活/付费、教练续用意愿</td><td class="num">2027-04</td></tr>
+    <tr><td class="num">H4</td><td><b>年付（健身房）模型健康</b></td><td>现金流模式的根基；「年付不使用」是这个模型唯一的爆雷方式</td><td>年付 vs 月付使用率、退款率、到期续费意向，入白皮书</td><td class="num">2027-04</td></tr>
+    <tr><td class="num">H5</td><td><b>现有采集硬件可泛化</b>到至少一个反季节运动</td><td>决定第二运动候选集边界与进入成本量级</td><td>《采集通用性评估》：佩戴/标定/采样对候选运动的适配结论</td><td class="num">2027-05</td></tr>
+  </table>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>五个假设就是五张考卷，全部在 4—5 月交卷。<b>H1 不及格 → 档案战略要重想；H2 不及格 → 「入口」降级为愿景；H3/H4 决定明年的钱往哪投；H5 决定第二运动能选什么。</b>没有一张考卷是「感觉」，全是数字。</p>
+  </div>
+</div></section>
+
+<!-- ============ 04 ============ -->
+<section id="s4"><div class="wrap">
+  <div class="secno">SECTION 04</div>
+  <h2>现状审计：进行中的 Agent 专项偏了吗</h2>
+  <p class="sub">对照对象：12—1 月 Agent 专项（16 件事 / 8 个 P0；12 月「先不说错」→ 1 月「说得懂、做得到」）。结论：方向不偏，且修正了 11 月的节奏问题；真正的缺口有三个，都不占本专项产能，但需要现在定日期。</p>
+
+  <h3>对齐清单：专项的砖都砌在护城河上</h3>
+  <table class="full">
+    <tr><th style="width:30%">专项工作</th><th style="width:46%">战略映射</th><th>判定</th></tr>
+    <tr><td>记忆模块（事实层基建）</td><td>护城河本体：搬不走的沉淀的存取层</td><td><span class="pill pm">强对齐</span></td></tr>
+    <tr><td>12 月「先不说错」（滑法/水平匹配、可比才比、同分不重复）</td><td>档案可信 = 纵向可比契约的第一条；教练可信度是档案价值的折现率</td><td><span class="pill pm">强对齐</span></td></tr>
+    <tr><td>用户基线卡（平时水平 / 长期问题 / 试过的练法，各出口共用）</td><td><b>档案资产的内核</b>，「有数据没档案」的根治；可问可纠正</td><td><span class="pill pm">强对齐</span></td></tr>
+    <tr><td>教法表 + 做不到换教法 + 练过有回应</td><td>师生闭环；教法表同时是未来教练生态「配置包」的同构地基</td><td><span class="pill pm">强对齐</span></td></tr>
+    <tr><td>进步账本 / 发言账本 / 心跳机制</td><td>档案的纵向叙事与实时消费端</td><td><span class="pill pm">对齐</span></td></tr>
+    <tr><td>整天回放 + 标准样本 + 三个用户指标（点踩率 / 建议被尝试 / 是否再回来）</td><td>质量底座；「是否再回来」正是续费北极星的周级代理</td><td><span class="pill pm">对齐</span></td></tr>
+  </table>
+
+  <h3>三个缺口（不改专项，改排期）</h3>
+  <ol class="tight">
+    <li><b>跨雪季层无人认领。</b>专项全部火力在「天」这个时间尺度（趟间 / 休息 / 收工 / 次日）；而北极星依赖的两个时刻——<em>雪季总结</em>和<em>下季开板第一天教练记得你</em>——没有任何排期。倒排硬约束：雪季 3—4 月结束，总结要 2—3 月上线，<b>1 月中必须立项</b>。好消息：基线卡 + 账本 + 练法有效性恰好是雪季总结的全部原料，增量不大。</li>
+    <li><b>档案没有脸。</b>基线卡设计为「用户不直接看到」——12—1 月这样做对（先可信再可见），但并行的技术档案 Profile 产品线与它没有合流，两边资产定义不同。<b>风险具体化：3 月档案页上线时展示的「水平」与基线卡口径不一致，用户会当成又一次「说得不可信」。</b>12 月内对齐一次字段口径，成本是一次会议。</li>
+    <li><b>教练试点没进任何排期</b>，而它是全部工作里唯一有雪季死线的：1 月不定教练名单，这条战略线整体推迟一年。它主要是运营动作，不占专项研发产能，可复用专项里「现场测试者」的机制。</li>
+  </ol>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>专项没有做错方向的事——砖全是护城河的砖。<b>问题是砖都砌在「今天」这面墙上；决定续费的那面墙——「这一季攒了什么、下一季还认得你」——还没开工，而且它有雪季倒计时。</b>三个补救动作都是排期和开会，不是加人。</p>
+  </div>
+</div></section>
+
+<!-- ============ 05 ============ -->
+<section id="s5"><div class="wrap">
+  <div class="secno">SECTION 05</div>
+  <h2>半年作战表：主战场五件 + 泛化线五件</h2>
+  <p class="sub">主战场不缩减；泛化线叠加，资源封顶约 15%。两条轨道在时间上天然错峰：12—3 月全力雪季，3—4 月交叉收尾，5—6 月休季恰好是选型与重构窗口——这不是产能魔法，是季节结构。</p>
+
+  <div class="tl">
+    <div class="months"><div>12月</div><div>1月</div><div>2月</div><div>3月</div><div>4月</div><div>5月</div><div>6月</div></div>
+    <div class="row"><div class="bar b1" style="grid-column:1/5">雪季主攻：不说错 · 教法闭环 · 试点 · 数据完整性</div></div>
+    <div class="row"><div class="bar b2" style="grid-column:3/6; ">季末收割：雪季总结 · 续费战役 · 白皮书 · 三份评估交卷</div></div>
+    <div class="row"><div class="bar b3" style="grid-column:5/8">休季转换：第二运动选型拍板 · 探针启动 · 硬件深度重构</div></div>
+    <p class="note">南北半球季末错位约一个月；国际区动作相应顺延。</p>
+  </div>
+
+  <table class="full">
+    <tr><th style="width:4%">#</th><th style="width:25%">事项</th><th style="width:9%">轨道</th><th style="width:13%">责任线</th><th style="width:19%">关键节点</th><th>验收（向总裁交付的结论）</th></tr>
+    <tr><td class="num">1</td><td><b>雪季数据地基</b>：埋点落地 + 三个周指标上墙（有效雪日 / 滑行天数分布 / 年付未使用占比）</td><td><span class="pill pg">主</span></td><td>运营 + 数据</td><td class="num">12月拍板 → 1月起周报</td><td>4 月底《首雪季数据白皮书》——此后一切决策的输入</td></tr>
+    <tr><td class="num">2</td><td><b>数据完整性战役</b>：丢趟率 / 结算卡死 / 补传成功率 / 录制崩溃率</td><td><span class="pill pg">主</span></td><td>硬件 + App + 后端</td><td class="num">1月有基线</td><td>4 月底改善曲线 + 归因（固件 / App / 后端各占多少）</td></tr>
+    <tr><td class="num">3</td><td><b>教练供给侧试点</b>：2—3 位签约教练 × 各自学员 × 4—8 周，前期人工审核</td><td><span class="pill pg">主</span>+<span class="pill pn">模板</span></td><td>运营牵头</td><td class="num">1月签约启动</td><td>4 月底渠道结论 + 可复制 GTM 模板（每个新运动的冷启动模板）</td></tr>
+    <tr><td class="num">4</td><td><b>商业化</b>：应用商店审核解卡 + 年付模型健康度</td><td><span class="pill pg">主</span></td><td>运营直管</td><td class="num">1月内解卡</td><td>解卡或替代路径结论；白皮书「年付健康度」一节 → 要不要推季卡</td></tr>
+    <tr><td class="num">5</td><td><b>季末续费战役</b> + 雪季总结（产品 1 月中立项）</td><td><span class="pill pg">主</span></td><td>运营 + 研发</td><td class="num">2月方案 → 3—4月执行</td><td>5 月「档案厚度 × 续费」交叉表 = H1 的第一次验证</td></tr>
+    <tr><td class="num">6</td><td><b>算法 L0/L1 解耦</b> + 《复用率审计》</td><td><span class="pill pn">泛化</span></td><td>算法</td><td class="num">随特征固化同步</td><td>3 月底审计：第二运动能直接复用多少、改参多少、重写多少</td></tr>
+    <tr><td class="num">7</td><td><b>《运动教研 SOP》</b> + 第二运动教研成本估算</td><td><span class="pill pn">泛化</span></td><td>教研线</td><td class="num">2月起整理</td><td>4 月底 SOP + 成本估算 = H2 的证伪材料</td></tr>
+    <tr><td class="num">8</td><td><b>《采集通用性评估》</b>：现有佩戴/标定/采样覆盖哪些运动</td><td><span class="pill pn">泛化</span></td><td>硬件</td><td class="num">雪季收尾后</td><td>5 月候选运动的硬件可行性结论；评估先于任何新模具</td></tr>
+    <tr><td class="num">9</td><td><b>Schema 去雪上化纪律</b>：基线卡 / 教法表 / 账本 / 心跳契约按（运动, 分项）设计</td><td><span class="pill pn">泛化</span></td><td>Agent + 后端</td><td class="num">随专项评审执行</td><td>零额外排期；架构评审新增一条检查项</td></tr>
+    <tr><td class="num">10</td><td><b>第二运动选型</b>（教练社群访谈 × 三份评估交叉）→ 探针设计</td><td><span class="pill pn">泛化</span></td><td>市场 + 总裁</td><td class="num">4—5月选型 → 5月拍板</td><td>6 月探针方案定稿，夏季执行</td></tr>
+    <tr><td class="num">＋</td><td><b>品牌架构决策</b>：消费者垂直 / 平台对内</td><td><span class="pill pn">泛化</span></td><td>市场</td><td class="num">12—1月定</td><td>一页决策记录，统一全员口径</td></tr>
+  </table>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>十件事里，<b>总裁亲手驱动结果的是 3（教练试点）、4（解卡）、5（续费战役）、10（选型）</b>；1、2 的角色是「让数字每周出现、让卡点有人疼」——不替研发解题，让问题保持可见。6—9 是给各条线的纪律要求，验收的是文档不是功能。</p>
+  </div>
+</div></section>
+
+<!-- ============ 06 ============ -->
+<section id="s6"><div class="wrap">
+  <div class="secno">SECTION 06</div>
+  <h2>条线指令：每条线被 push 什么、为什么是现在</h2>
+  <p class="sub">共同原则：每条要么是「现在做便宜、以后补昂贵」的架构级要求，要么是「只有这半年能做」的窗口级动作。没有一条要求为第二运动写专用代码。</p>
+
+  <div class="grid">
+    <div class="card"><h4><span>算法</span>L0/L1 与运动解耦 + 复用率审计</h4>
+      <p>特征工程固化正在进行——这是分层定型的<b>唯一窗口</b>。信号处理与数值特征层保持运动无关，运动知识只允许存在于现象判定以上。</p>
+      <p>同时回答：指标口径的版本化与跨季可比策略（去年的 85 分和今年的 85 分必须是同一个东西）。</p>
+      <div class="dl"><b>交付：</b>3 月底《复用率审计》。<b>为什么现在：</b>固化一旦把滑雪假设焊进底层，第二运动等于重写；审计同时是融资叙事的技术证据。</div>
+    </div>
+    <div class="card"><h4><span>教研</span>流水线写成 SOP，验证「可复制工厂」</h4>
+      <p>公司最独特的资产不是单板知识，而是<b>生产运动知识的方法</b>：官方手册 → 现象文档（固定句式、互斥结论）→ 特征映射 → 教法表（主练法/降阶/替代/审核版本）。</p>
+      <p>写明真实人周成本、哪些环节依赖个人、哪些可由编码 Agent 起草 + 专家审核。</p>
+      <div class="dl"><b>交付：</b>4 月底《运动教研 SOP》+ 第二运动成本估算。<b>为什么现在：</b>这是 H2 的证伪材料——入口战略最该先被检验的一环。</div>
+    </div>
+    <div class="card"><h4><span>硬件</span>可靠性第一 + 采集通用性评估</h4>
+      <p>① 数据完整性战役不动摇：丢一天数据 = 档案缺一页 = 护城河漏水。四个指标每周上墙。</p>
+      <p>② 休季出《采集通用性评估》：现有双传感器的佩戴/标定/采样能覆盖哪些运动、哪些小改、哪些换形态。</p>
+      <div class="dl"><b>交付：</b>4 月改善曲线；5 月通用性结论。<b>红线：</b>评估先于立项，半年内不开第二形态模具。</div>
+    </div>
+    <div class="card"><h4><span>软件 / Agent</span>Schema 纪律：运动是参数</h4>
+      <p>12—1 月专项正在定型三个 schema（基线卡 / 教法表 / 发言账本）+ 心跳契约。主键与字段按（运动, 分项）设计，不把「滑法」写死成枚举根。</p>
+      <p>执行方式：架构评审 checklist 加一条，评审人把关。</p>
+      <div class="dl"><b>交付：</b>零额外排期。<b>为什么现在：</b>成本接近零；等表里有千万行数据再改主键，是一次伤筋动骨的迁移。</div>
+    </div>
+    <div class="card"><h4><span>运营</span>试点模板化 + 续费战役 + 周指标机制</h4>
+      <p>教练试点按「可复制模板」口径复盘：签约成本、审核负担、单教练激活数、可迁移/不可迁移部分——它同时回答 H3 和「新运动怎么冷启动」。</p>
+      <p>季末续费战役分三类人群（年付到期 / 月付 / 有硬件无订阅）预案；第二运动探针的招募预案一并备好。</p>
+      <div class="dl"><b>交付：</b>4 月试点结论；5 月续费交叉表。<b>节奏：</b>2 月出方案，季末执行，南北半球错峰。</div>
+    </div>
+    <div class="card"><h4><span>市场</span>品牌分层 + 第二运动需求侧验证</h4>
+      <p>对消费者垂直（「最懂滑雪的教练」），平台叙事只对投资人与招聘。宣发预算集中雪季窗口，弹药是真实数据内容。</p>
+      <p>4—5 月做第二运动候选的需求验证：目标运动教练社群访谈、付费意愿探测——成本是几十场访谈，不是投放。</p>
+      <div class="dl"><b>交付：</b>12—1 月品牌决策一页纸；5 月候选运动需求侧结论。</div>
+    </div>
+  </div>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>给每条线的要求翻译成一句话——<b>算法：</b>别把滑雪焊死进底层，顺手写清楚哪些能带走。<b>教研：</b>把你们的做法写成说明书，标好价钱。<b>硬件：</b>先别造新东西，先保证一天数据都不丢，顺手评估现在的东西还能测什么运动。<b>软件：</b>起名字建表时留好余地。<b>运营：</b>教练试点当成模板做，季末续费仗提前备。<b>市场：</b>对外继续说滑雪，对内才说平台。</p>
+  </div>
+</div></section>
+
+<!-- ============ 07 ============ -->
+<section id="s7"><div class="wrap">
+  <div class="secno">SECTION 07</div>
+  <h2>第二运动：判据、探针与触发器</h2>
+  <p class="sub">这半年只做「选型 + 探针设计」，不做进入。选型由三份评估（采集通用性 / 教研成本 / 需求访谈）在 4—5 月交叉得出，不由先验偏好得出。</p>
+
+  <h3>选型判据（按权重排序）</h3>
+  <ol class="tight">
+    <li><b>反季节</b>（北半球 5—9 月为旺季）——直接填平订阅的季节性死谷，并复用休季产能。这是权重最高的判据：滑雪是半年生意，季末续费战役本质上在对抗这个结构缺陷。</li>
+    <li><b>同一采集形态可覆盖</b>或小改可用——由硬件评估回答。</li>
+    <li><b>存在官方教学体系</b>（有手册可推导，教研 SOP 可复制）——由教研线回答。</li>
+    <li><b>教练文化强、单次参与成本高</b>——高价值生产人群存在，P1 原则成立。</li>
+    <li><b>不是中原</b>——跑步 / 骑行 / 高尔夫是 Apple、Garmin 的腹地，一律排除。</li>
+  </ol>
+  <p>板类家族（冲浪、尾波、风筝冲浪等）在判据 1 / 2 / 4 / 5 上<em>先验最优</em>，且与雪上用户群天然重叠（雪板玩家夏季玩水是常见迁移）——但这是先验不是结论，等三份评估交卷。</p>
+
+  <h3>探针形态（夏季执行，不占雪季产能）</h3>
+  <p>10—20 位目标运动的教练 / 深度玩家 × 现有采集硬件 × 人工标注。只回答三个问题：<b>数据采得到吗？现象切得出来吗？教练觉得有用吗？</b>不做 App、不做新硬件、不做商业化。这是花小钱买判断的侦察，不是立项。</p>
+
+  <h3>进入的触发条件（三条同时满足才升主力）</h3>
+  <ol class="tight">
+    <li>H1 成立：首雪季复盘证明「档案 → 续费」因果链在雪上成立——<em>单位经济模型先被证明，再去乘以 N</em>；</li>
+    <li>H2 可行：教研 SOP 估算的第二运动冷启动成本在可接受范围；</li>
+    <li>探针三问全部为「是」。</li>
+  </ol>
+  <p><b>CEO 否决线（提前写下，防止冲动）：</b>任何一条不满足，第二轨道继续保持侦察状态。在主业续费证据出来之前规模化第二运动，是本战略唯一预设否决的情形。</p>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>夏天我们大概率会去水上「试滑一次」——带着现在的传感器、找二十个教练玩家，看三件事：测得到、看得懂、教练要。<b>三个「是」加上雪季账算得过来，明年才正式立项；差一个，就继续侦察。</b>选哪项运动不靠喜好，靠 4—5 月三份报告交叉。</p>
+  </div>
+</div></section>
+
+<!-- ============ 08 ============ -->
+<section id="s8"><div class="wrap">
+  <div class="secno">SECTION 08</div>
+  <h2>不做清单与风险登记册</h2>
+  <p class="sub">judgment 比 idea 稀缺。不做清单与做事清单同等重要，列明以减少半年内的重复讨论。</p>
+
+  <h3>半年内明确不做</h3>
+  <div class="ban"><span class="x">✕</span><p><b>大众休闲模式。</b>即梦换帅为这条路线的失败背了书；一年滑两天的人群撑不起订阅，为他们做减法会稀释专业产品力。</p></div>
+  <div class="ban"><span class="x">✕</span><p><b>任何形态的价格促销战。</b>成本结构不支持（见 01 节「不能照搬」）；守住定价锚，可做的是季卡/年卡结构优化。</p></div>
+  <div class="ban"><span class="x">✕</span><p><b>第二运动的产品化</b>（App、新硬件、新 SKU、对外品牌）。泛化线的全部产出是纸和证据；谁提前把它变成产品，都要过总裁与 CEO 这一关。</p></div>
+  <div class="ban"><span class="x">✕</span><p><b>新采集形态的模具投入。</b>评估先行，立项在触发器之后。</p></div>
+  <div class="ban"><span class="x">✕</span><p><b>泛运动 / 泛健康的对外叙事。</b>走进中原等于邀请 Apple、Garmin 提前注意到我们。</p></div>
+
+  <h3>风险登记册</h3>
+  <table class="full">
+    <tr><th style="width:24%">风险</th><th style="width:34%">早期信号</th><th>应对</th></tr>
+    <tr><td><b>平台幻觉吸干主战场</b>——入口叙事好听，团队开始为想象中的第二运动做架构、PPT、品牌</td><td>泛化线出现产品需求文档 / 新代码仓；例会讨论第二运动的时长超过雪季事项</td><td>资源封顶 15% 硬约束；泛化线交付物只许是文档；CEO 否决线公示</td></tr>
+    <tr><td><b>H1 被证伪</b>——档案厚度与续费无显著相关</td><td>3 月起季末留存数据与滑行天数分档无梯度</td><td>这是最有价值的失败：立即召开战略修订会，候选替代假设（社交绑定 / 教练绑定 / 硬件生态）提前备好</td></tr>
+    <tr><td><b>年付模型爆雷</b>——现金流好看、使用率塌陷</td><td>年付用户 30 天未使用占比持续上行；季末退款申请增多</td><td>周指标盯死；越过警戒线即触发激活干预（档案推送 / 教练触达），而非降价</td></tr>
+    <tr><td><b>教研单点依赖</b>——流水线的关键环节系于个人</td><td>SOP 写作中「只有 X 能做」的环节超过两处</td><td>SOP 本身就是解药：把个人判断转成「编码 Agent 起草 + 专家审核」的结构，审核可训练</td></tr>
+    <tr><td><b>巨头提前入场</b></td><td>Apple / Garmin 发布雪上专项功能或收购同类</td><td>不可控；唯一应对是加快沉淀速度。季度竞情简报保持感知，不为此改变主航道</td></tr>
+    <tr><td><b>数据完整性改善不及预期</b>——雪季内修不动底层</td><td>2 月丢趟率曲线不降</td><td>雪季内以缓解为主（监控 + 补传重试 + 客服前置），结构性重构排进 5—6 月休季窗口</td></tr>
+  </table>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>最大的敌人不是竞品，是我们自己对「入口」故事的热情。<b>陈冕能三连跳，是因为每一跳之前上一个产品已经打透；我们的江东还没统一——首雪季的续费数字还没出来。</b>这半年谁想提前跳，先过否决线。</p>
+  </div>
+</div></section>
+
+<!-- ============ 09 ============ -->
+<section id="s9"><div class="wrap">
+  <div class="secno">SECTION 09</div>
+  <h2>六月答卷：《首雪季复盘》</h2>
+  <p class="sub">半年后，总裁向 CEO 交付一份复盘，用前述全部产出回答三个问题。</p>
+
+  <ol class="tight" style="font-size:16px;">
+    <li><b>我们的核心用户画像与使用强度到底是什么？</b>（白皮书：天数分布、有效雪日、年付健康度）</li>
+    <li><b>档案厚度与续费的相关性存不存在、多强？</b>（续费交叉表：H1 的裁决）</li>
+    <li><b>教练渠道值不值得明年重仓？第二运动进不进、进哪个？</b>（试点结论 + 三份评估 + 探针方案）</li>
+  </ol>
+
+  <p style="margin-top:22px;">这三个答案直接决定 2027 年雪季的资源分配。目标只有一个：<em>明年 11 月开板时，我们是这个行业里唯一一家用真实数据做决策的公司</em>——而竞争对手还在用感觉。</p>
+
+  <div class="plain"><div class="tag">说白了</div>
+    <p>六月底的会只需要一页纸：三个问题、三个数字支撑的答案、一个明年的资源分配建议。<b>这半年所有的事，都是为了让那页纸上没有一个「大概」。</b></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>依据与边界</b> — 外部证据：《晚点》对演语科技创始人的访谈（2026-07，当事人自述口径）、第三方对 LibTV vs 即梦的归因分析（2026-12，成本数字为外界估算）。内部证据：12—1 月 Agent 专项需求稿（16 项 / 回放与留出集机制）、11 月以来的用户反馈盘点与回放数据、硬件可靠性事故记录。本页为战略讨论稿，具体分工、日期与目标数值以内部确认为准；文中不含财务数据，人员以条线指代。</p>
+  <p style="margin-top:10px;">HeyGo Strategy Brief · 2026-12-11 · noindex</p>
+</div></footer>
+
+</body>
+</html>
